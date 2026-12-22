@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Играющий салют</title>
-<meta name="claude:search" content="Новогодний салют, на котором можно играть как на музыкальном инструменте. Нажимайте на ночное небо или буквенные клавиши: каждый залп звучит своей нотой. Любое слово можно написать в небе искрами, а ещё включить праздничную мелодию или повторить свою игру. Заснеженный город, ёлка и река с отражениями. Interactive New Year fireworks, musical toy, firework text writer.">
+<title>Musical fireworks</title>
+<meta name="description" content="New Year fireworks you can play like an instrument. Tap the night sky or press letter keys, write any word in sparks, and play holiday tunes over a snowy town.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&family=Yeseva+One&display=swap">
 <style>
@@ -33,35 +33,36 @@ fieldset{border:0;margin:0;padding:0}
 .name{align-self:center;width:76px}
 .pick{position:relative}
 .pick input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
-@media(min-width:1040px){section{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+@media(min-width:521px){.row{flex-wrap:wrap;overflow:visible}}
+@media(min-width:1240px){section{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}}
 @media(max-width:520px){#go{padding:0 12px}.name{width:auto}section{gap:10px}}
 </style>
 </head>
 <body>
 <main>
-  <canvas id="sky" role="img" aria-label="Ночной заснеженный город у реки. Нажмите на небо, чтобы запустить салют."></canvas>
+  <canvas id="sky" role="img" aria-label="A snowy town by a river at night. Press the sky to launch fireworks."></canvas>
   <header>
-    <h1>Играющий салют</h1>
+    <h1>Musical fireworks</h1>
     <p id="count"></p>
   </header>
 </main>
 <section>
   <form id="form">
-    <input id="word" type="text" maxlength="48" autocomplete="off" aria-label="Что написать в небе" placeholder="Ваше слово или имя" value="С Новым годом!">
-    <button id="go">Написать в небе</button>
+    <input id="word" type="text" maxlength="48" autocomplete="off" aria-label="What to write in the sky" placeholder="Your word or name" value="Happy New Year!">
+    <button id="go">Write in the sky</button>
   </form>
-  <div class="row" id="tunes" role="group" aria-label="Мелодия">
-    <span class="name">Мелодия</span>
-    <button type="button" data-t="elka" aria-pressed="false">Ёлочка</button>
-    <button type="button" data-t="bells" aria-pressed="false">Бубенцы</button>
-    <button type="button" data-t="shchedryk" aria-pressed="false">Щедрик</button>
-    <button type="button" data-t="improv" aria-pressed="false">Импровизация</button>
+  <div class="row" id="tunes" role="group" aria-label="Melody">
+    <span class="name">Melody</span>
+    <button type="button" data-t="tree" aria-pressed="false">Little Fir Tree</button>
+    <button type="button" data-t="bells" aria-pressed="false">Jingle Bells</button>
+    <button type="button" data-t="carol" aria-pressed="false">Carol of the Bells</button>
+    <button type="button" data-t="improv" aria-pressed="false">Improvise</button>
   </div>
   <div class="row">
-    <button type="button" id="again" aria-pressed="false" disabled>Повторить мою игру</button>
-    <button type="button" id="mute" aria-pressed="true">Звук включён</button>
+    <button type="button" id="again" aria-pressed="false" disabled>Replay my show</button>
+    <button type="button" id="mute" aria-pressed="true">Sound on</button>
   </div>
-  <fieldset class="row" id="shapes" aria-label="Форма залпа"><span class="name">Залп</span></fieldset>
+  <fieldset class="row" id="shapes" aria-label="Burst shape"><span class="name">Burst</span></fieldset>
 </section>
 <script>
 {
@@ -73,7 +74,7 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const pick = a => a[R() * a.length | 0];
 const SNOW = '#e9f4f2';
 
-/* Искры: цвета и мягкие ореолы */
+/* Sparks: colours and soft halos */
 const COL = {coral: '255,92,76', gold: '255,206,112', mint: '140,245,208', milk: '255,246,230', pink: '255,140,182', ice: '130,212,255'};
 const KEYS = Object.keys(COL);
 const halo = {};
@@ -83,7 +84,7 @@ for (const k of KEYS) {
   x.fillStyle = r; x.fillRect(0, 0, 128, 128);
 }
 
-/* Сцена */
+/* Scene */
 let W = 0, H = 0, S = 1, yW = 0, cityH = 0, skyC, cityC, fx, f, bulbs = [], tower = null, flakes = [];
 
 function build() {
@@ -113,7 +114,7 @@ function build() {
 
   cityC = mk(W * S, H * S);
   c = cityC.getContext('2d'); c.scale(S, S);
-  // дальние кварталы
+  // distant blocks
   for (const [col, k, w0] of [['#1b5f62', .82, 46], ['#124a4f', .66, 58]]) {
     c.fillStyle = col;
     for (let x = -20; x < W + 20;) {
@@ -123,7 +124,7 @@ function build() {
       x += w;
     }
   }
-  // ближние дома
+  // nearby houses
   const walls = ['#0b3339', '#4b2427', '#123d42', '#5a3a26', '#0f2f3a', '#43282f'];
   const gap = [W * .5 - cityH * .5, W * .5 + cityH * .5];
   let n = 0, clockDone = false;
@@ -153,7 +154,7 @@ function build() {
   for (let x = -14; x < W + 10;) {
     let w = 48 + rnd() * 44;
     if (x + w > gap[0] && x < gap[1]) { if (gap[0] - x > 44) w = gap[0] - x; else { x = gap[1]; continue; } }
-    if (!clockDone && x > W * .16) { // башня с часами, время настоящее
+    if (!clockDone && x > W * .16) { // clock tower showing the real time
       const tw = clamp(cityH * .3, 34, 56), th = cityH * .98; clockDone = true;
       c.fillStyle = '#5b2a2a'; c.fillRect(x, yW - th, tw, th);
       c.fillStyle = 'rgba(2,18,22,.34)'; c.fillRect(x + tw * .66, yW - th, tw * .34, th);
@@ -168,7 +169,7 @@ function build() {
     }
     house(x, w, cityH * (.3 + rnd() * .34), walls[n++ % walls.length]); x += w + 1;
   }
-  // ёлка
+  // Christmas tree
   bulbs = [];
   const tx = W / 2, th = cityH * 1.12, base = yW - 6;
   c.fillStyle = '#3a2218'; c.fillRect(tx - 5, base - 14, 10, 16);
@@ -185,10 +186,10 @@ function build() {
   c.fillStyle = '#ff5c4c'; c.beginPath();
   for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 5 : 12; c.lineTo(tx + Math.cos(a) * r, base - th * 1.01 + Math.sin(a) * r); }
   c.fill();
-  // набережная
+  // embankment
   c.fillStyle = '#d3e8e5'; c.fillRect(0, yW - 7, W, 9);
   c.fillStyle = '#7fa9a8'; c.fillRect(0, yW + 2, W, 5);
-  // река с отражением города
+  // river reflecting the town
   const copy = mk(W * S, H * S); copy.getContext('2d').drawImage(cityC, 0, 0);
   const top = yW + 7; q = c.createLinearGradient(0, top, 0, H); q.addColorStop(0, '#0f464c'); q.addColorStop(1, '#041e24');
   c.fillStyle = q; c.fillRect(0, top, W, H - top);
@@ -201,7 +202,7 @@ function build() {
   if (!flakes.length) flakes = Array.from({length: 90}, () => ({x: R(), y: R(), s: 1 + R() * 2.2, v: .5 + R(), p: R() * 6}));
 }
 
-/* Звук */
+/* Sound */
 let A, dry, wet, noise, mute = false, master;
 function wake() {
   if (A) { if (A.state !== 'running') A.resume().catch(() => {}); return; }
@@ -246,9 +247,9 @@ function hiss(type, f0, f1, len, vol, after = 0, pan = 0) {
 }
 const boom = (after, vol, pan) => hiss('lowpass', 260, 45, .6, vol, after, pan);
 
-/* Салют */
+/* Fireworks */
 let P = [], rockets = [], glows = [], pulse = 0, T = 0, quiet = 0;
-const SHAPES = {any: 'Разные', ball: 'Шар', flake: 'Снежинка', heart: 'Сердце', star: 'Звезда', willow: 'Ива'};
+const SHAPES = {any: 'Any', ball: 'Ball', flake: 'Snowflake', heart: 'Heart', star: 'Star', willow: 'Willow'};
 let shape = 'any';
 const spark = (x, y, vx, vy, k, m, o = {}) => { if (P.length < 4200) P.push({x, y, px: x, py: y, vx, vy, c: COL[k] || k, l: 0, m, s: 2, gr: 34, dr: 2.3, tw: R() * 6, ...o}); };
 
@@ -284,11 +285,11 @@ function launch(x, y, lead, k, done) {
   rockets.push({x0: clamp(x + (R() - .5) * 90, 8, W - 8), x, y, t: 0, d: lead, k, done, px: null});
 }
 
-// точки неба: доли от 0 до 1
+// sky positions are fractions from 0 to 1
 const head = document.querySelector('header'), skyTop = () => head.offsetHeight - 6, skyBot = () => yW - cityH * .62;
 const toY = v => skyTop() + v * Math.max(60, skyBot() - skyTop());
 
-/* Игра */
+/* Playing */
 const SC = [0, 2, 4, 7, 9];
 let take = [], lastPlay = -99;
 function strike(u, v, kind = shape, record = true) {
@@ -307,7 +308,7 @@ function strike(u, v, kind = shape, record = true) {
   }
 }
 
-/* Слово из искр */
+/* Words made of sparks */
 const FONT = '"Golos Text",system-ui,sans-serif';
 let wordId = 0;
 async function write(text) {
@@ -317,10 +318,10 @@ async function write(text) {
   if (id !== wordId) return;
   rockets = rockets.filter(q => !q.word);
   const bw = W * .9, y0 = skyTop() - 4, bh = Math.max(80, yW - cityH * 1.08 - y0);
-  for (const p of P) if (p.w) p.hold = 0; // прежнее слово осыпается
+  for (const p of P) if (p.w) p.hold = 0; // let the previous word fall
   const words = text.split(/\s+/), c = mk(8, 8).getContext('2d'); c.font = `800 100px ${FONT}`;
   let best = null;
-  for (let mask = 0; mask < 2 ** Math.min(6, words.length - 1); mask++) { // лучший перенос строк
+  for (let mask = 0; mask < 2 ** Math.min(6, words.length - 1); mask++) { // find the best line breaks
     const ls = [words[0]]; for (let i = 1; i < words.length; i++) (mask >> (i - 1) & 1) ? ls.push(words[i]) : ls[ls.length - 1] += ' ' + words[i];
     const size = Math.min(bw / Math.max(...ls.map(l => c.measureText(l).width)) * 100, bh / ls.length / 1.04, 190) * (ls.length > 1 && ls.some(l => l.length < 3) ? .6 : 1);
     if (!best || size > best.size) best = {ls, size};
@@ -349,16 +350,16 @@ async function write(text) {
   }
 }
 
-/* Мелодии: нота*длительность, аккорд на такт */
+/* Melodies: note*duration, one chord per bar */
 const midi = s => { const [, n, a, o] = s.match(/([A-G])(#?)(\d)/); return {C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11}[n] + (a ? 1 : 0) + 12 * (+o + 1); };
 const CH = {F: [41, 57, 60], C: [48, 55, 64], Bb: [46, 58, 62], G: [43, 59, 62], Gm: [43, 58, 62], GmF: [41, 58, 62], Eb: [39, 55, 58], D: [38, 54, 57], Dm: [38, 57, 65]};
-const elka = 'C4 A4 A4 G4 A4 F4 C4 C4 C4 A4 A4 A#4 G4 C5*3 C4 D4 D4 A#4 A#4 A4 G4 F4 C4 A4 A4 G4 A4 F4*3';
+const tree = 'C4 A4 A4 G4 A4 F4 C4 C4 C4 A4 A4 A#4 G4 C5*3 C4 D4 D4 A#4 A#4 A4 G4 F4 C4 A4 A4 G4 A4 F4*3';
 const bellsA = 'A4*2 A4*2 A4*4 A4*2 A4*2 A4*4 A4*2 C5*2 F4*3 G4 A4*8 A#4*2 A#4*2 A#4*3 A#4 A#4*2 A4*2 A4*2 A4 A4';
 const ost = 'A#4*2 A4 A#4 G4*2', high = 'A#5*2 A5 A#5 G5*2', x4 = s => Array(4).fill(s).join(' ');
 const TUNES = {
-  elka: {u: .29, bar: 4, pre: 1, up: 12, n: elka + ' ' + elka, c: 'F F C F Bb F C F F F C F Bb F C F'},
+  tree: {u: .29, bar: 4, pre: 1, up: 12, n: tree + ' ' + tree, c: 'F F C F Bb F C F F F C F Bb F C F'},
   bells: {u: .17, bar: 8, pre: 0, up: 12, n: `${bellsA} A4*2 G4*2 G4*2 A4*2 G4*4 C5*4 ${bellsA} C5*2 C5*2 A#4*2 G4*2 F4*8`, c: 'F F F F Bb F G C F F F F Bb F C F'},
-  shchedryk: {u: .18, bar: 6, pre: 0, up: 12, n: `${x4(ost)} ${x4(ost)} ${x4(high)} ${x4(high)} ${x4(ost)} G5*6`, c: '- - - - Gm GmF Eb D Gm GmF Eb D Gm GmF Eb D Gm GmF Eb D Gm'}
+  carol: {u: .18, bar: 6, pre: 0, up: 12, n: `${x4(ost)} ${x4(ost)} ${x4(high)} ${x4(high)} ${x4(ost)} G5*6`, c: '- - - - Gm GmF Eb D Gm GmF Eb D Gm GmF Eb D Gm GmF Eb D Gm'}
 };
 const LEAD = .55;
 let tune = null, ev = [], ei = 0, t0 = 0, finale = false;
@@ -405,18 +406,18 @@ function conduct() {
     }
   }
   if (T > t0 + len - (tune === 'improv' ? LEAD : 0)) {
-    if (tune === 'improv') begin(LEAD); else { const f0 = finale; play(tune); if (f0) write($('word').value || 'Ура!'); }
+    if (tune === 'improv') begin(LEAD); else { const f0 = finale; play(tune); if (f0) write($('word').value || 'Hooray!'); }
   }
 }
 
-/* Кадр */
+/* Frame */
 let prev = 0, fade = 0;
 function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(.05, (now - prev) / 1000 || .016); prev = now; T += dt;
   conduct();
   fade += dt;
-  if (fade > .03) { // реже и сильнее: не остаётся следов в небе
+  if (fade > .03) { // fade less often but harder, so no ghost trails remain
     f.globalCompositeOperation = 'destination-out'; f.globalAlpha = 1;
     f.fillStyle = `rgba(0,0,0,${1 - Math.exp(-fade * 5.5)})`; f.fillRect(0, 0, W, H); fade = 0;
   }
@@ -479,13 +480,13 @@ function frame(now) {
   g.bezierCurveTo(W * .18, H - 34, W * .3, H - 4, W * .52, H - 12); g.bezierCurveTo(W * .7, H - 18, W * .82, H - 36, W, H - 22); g.lineTo(W, H + 1); g.fill();
 }
 
-/* Управление */
+/* Controls */
 $('shapes').insertAdjacentHTML('beforeend', Object.entries(SHAPES).map(([k, n]) => `<label class="pick"><input type="radio" name="shape" id="s-${k}" value="${k}"${k === shape ? ' checked' : ''}><span>${n}</span></label>`).join(''));
 $('shapes').addEventListener('change', e => { shape = e.target.value; });
 $('form').addEventListener('submit', e => { e.preventDefault(); wake(); write($('word').value); if (matchMedia('(pointer:coarse)').matches) $('word').blur(); });
 $('tunes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) play(b.dataset.t); });
 $('again').addEventListener('click', () => take.length && play('again'));
-function setMute(v) { mute = v; if (master) master.gain.setTargetAtTime(v ? 0 : .8, A.currentTime, .03); $('mute').textContent = v ? 'Звук выключен' : 'Звук включён'; $('mute').setAttribute('aria-pressed', !v); }
+function setMute(v) { mute = v; if (master) master.gain.setTargetAtTime(v ? 0 : .8, A.currentTime, .03); $('mute').textContent = v ? 'Sound off' : 'Sound on'; $('mute').setAttribute('aria-pressed', !v); }
 $('mute').addEventListener('click', () => { wake(); setMute(!mute); });
 
 let drag = 0, spot = null;
@@ -504,12 +505,12 @@ addEventListener('keydown', e => {
   strike((ROWS[r].indexOf(e.code) + .5) / 10 + r * .02, [.12, .5, .85][r]);
 });
 
-const hint = matchMedia('(pointer:coarse)').matches ? 'Играйте, касаясь неба.' : 'Играйте мышью или буквами.';
+const hint = matchMedia('(pointer:coarse)').matches ? 'Touch the sky to play.' : 'Play with your mouse or letter keys.';
 function count() {
   const n = new Date(), y = n.getFullYear(), ms = new Date(y + 1, 0, 1) - n, h = ms / 36e5 | 0, d = h / 24 | 0;
-  const w = (k, a, b, c) => `${k} ${k % 10 === 1 && k % 100 !== 11 ? a : [2, 3, 4].includes(k % 10) && ![12, 13, 14].includes(k % 100) ? b : c}`;
-  $('count').textContent = n.getMonth() === 0 && n.getDate() < 9 ? `С Новым ${y} годом! ${hint}`
-    : `До ${y + 1} года ${d ? w(d, 'день', 'дня', 'дней') + ' и ' : ''}${d ? w(h % 24, 'час', 'часа', 'часов') : w(h, 'час', 'часа', 'часов') + ' и ' + w((ms / 6e4 | 0) % 60, 'минута', 'минуты', 'минут')}. ${hint}`;
+  const w = (k, unit) => `${k} ${unit}${k === 1 ? '' : 's'}`;
+  $('count').textContent = n.getMonth() === 0 && n.getDate() < 9 ? `Happy ${y}! ${hint}`
+    : `${d ? w(d, 'day') + ' and ' + w(h % 24, 'hour') : w(h, 'hour') + ' and ' + w((ms / 6e4 | 0) % 60, 'minute')} until ${y + 1}. ${hint}`;
 }
 
 const hot = window.claude?.hot;
