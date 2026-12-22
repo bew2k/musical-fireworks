@@ -1,25 +1,30 @@
-# Играющий салют
+# Musical fireworks
 
-Новогодний салют, на котором можно играть как на музыкальном инструменте. Ночной заснеженный город, ёлка, река с отражениями и небо, где каждый залп звучит своей нотой.
+New Year fireworks you can play like an instrument. A snowy town at night, a Christmas tree, a river full of reflections, and a sky where every burst has its own note.
 
-## Как запустить
+**[Play it in your browser](https://bew2k.github.io/musical-fireworks/)**
 
-Скачайте `index.html` и откройте его в браузере. Установка и сборка не нужны. Интернет нужен только для шрифтов Google Fonts, без него подставятся системные.
+## What you can do
 
-## Что умеет
+- **Play the sky.** Click, tap or drag: notes are lower on the left, higher on the right, and brighter near the top. Letter keys work too.
+- **Write in sparks.** Any word, name or emoji lights up in the sky.
+- **Start a melody.** Little Fir Tree (a Russian New Year song), Jingle Bells, Carol of the Bells, or an endless improvisation.
+- **Replay your show.** The page remembers what you played and launches it again.
+- **Pick a burst.** Ball, snowflake, heart, star or willow.
 
-- **Игра на небе.** Нажимайте или ведите пальцем либо мышью: слева ноты ниже, справа выше, у верхнего края звонче. На компьютере играют и буквенные клавиши.
-- **Слова из искр.** Любое слово, имя или эмодзи вспыхивает в небе.
-- **Мелодии.** «В лесу родилась ёлочка», Jingle Bells, «Щедрик» и бесконечная импровизация.
-- **Повтор.** Страница запоминает, что вы сыграли, и запускает салют заново.
-- **Форма залпа.** Шар, снежинка, сердце, звезда, ива.
+The clock on the tower shows the real time, and the tree lights pulse with the music. If your system asks for reduced motion, the animation calms down.
 
-Часы на башне показывают настоящее время, огни на ёлке мигают в такт. Если в системе включено уменьшение движения, анимация становится спокойной.
+## Run it locally
 
-## Как устроено
+Download `index.html` and open it in a browser. There is nothing to install or build. The only thing loaded from the network is Google Fonts; offline, the page falls back to system fonts.
 
-Один файл без библиотек: графика на Canvas 2D, звук синтезируется через Web Audio API, готовых аудиофайлов и картинок нет.
+## How it works
 
-Мелодии описаны строками вида `C4 A4 A4 G4` в объекте `TUNES`, формы залпов находятся в функции `burst`. Добавить свои легко.
+Everything is in one file with no libraries. Graphics are drawn on Canvas 2D and sound is synthesised with the Web Audio API, so there are no image or audio files.
 
-Сделано вместе с [Claude Code](https://claude.com/claude-code).
+To add your own:
+
+- **Melodies** live in the `TUNES` object as strings such as `C4 A4 A4 G4`, with `*2` for a longer note. Give the new melody a button with a matching `data-t` in the `#tunes` row.
+- **Burst shapes** live in the `burst` function, with their names in `SHAPES`.
+
+Made with [Claude Code](https://claude.com/claude-code).
